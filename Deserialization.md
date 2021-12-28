@@ -1,0 +1,3 @@
+Deserialization can handle most kinds of JSON-LD formats, because we are using [jsonld-java](https://github.com/jsonld-java/jsonld-java) to process the input before parsing it. Therefore, compacted, flattened, framed or expanded forms of JSON-LD can be all handled by the deserializer.
+
+Again, multiple references to the same entity in the JSON should be realized by using the entity's IRI in all but the first occurrence.
