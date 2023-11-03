@@ -29,12 +29,12 @@ Serializer instances are registered on the `JsonLdSerializer` for specific types
 
 # Custom Deserializers
 
-**Since 0.9.0**
+_Note that in 0.14.0 the library was rewritten to use the Jakarta JSON API. With that, the `ValueDeserializer` API has changed as well._
 
 Custom deserializers allow adjusting the deserialization of specific types in case the default is not suitable.
 
 Custom deserializers must implement the `ValueDeserializer<T>` interface which has only one method - `deserialize`. This method takes two arguments:
-- The JSON-LD node to be deserialized. It is represented as a Map of attributes to values.
+- The JSON-LD node to be deserialized. It is represented by the Jakarta JSON `JsonValue` interface, but given the nature of data (using expanded JSON-LD), it will more likely be `JsonObject`.
 - a `DeserializationContext` instance representing the current deserialization context.
 
 The method should return the deserialized value.
@@ -48,13 +48,13 @@ A simplistic example of a custom deserializer (taken from the tests) may look as
 ```Java
 public class EmployeeDeserializer implements ValueDeserializer<Employee> {
         @Override
-        public Employee deserialize(Map<?, ?> jsonNode, DeserializationContext<Employee> ctx) {
+        public Employee deserialize(JsonValue jsonNode, DeserializationContext<Employee> ctx) {
             final Employee result = new Employee();
-            result.setUri(URI.create(jsonNode.get(JsonLd.ID).toString()));
-            final Map<?, ?> firstNameMap = (Map<?, ?>) ((List<?>) jsonNode.get(Vocabulary.FIRST_NAME)).get(0);
-            result.setFirstName(firstNameMap.get(JsonLd.VALUE).toString());
-            final Map<?, ?> lastNameMap = (Map<?, ?>) ((List<?>) jsonNode.get(Vocabulary.LAST_NAME)).get(0);
-            result.setLastName(lastNameMap.get(JsonLd.VALUE).toString());
+            result.setUri(URI.create(jsonNode.asJsonObject().getString(JsonLd.ID)));
+            final JsonArray firstName = jsonNode.asJsonObject().get(Vocabulary.FIRST_NAME).asJsonArray();
+            result.setFirstName(firstName.get(0).asJsonObject().getString(JsonLd.VALUE));
+            final JsonArray lastName = jsonNode.asJsonObject().get(Vocabulary.LAST_NAME).asJsonArray();
+            result.setLastName(lastName.get(0).asJsonObject().getString(JsonLd.VALUE));
             return result;
         }
     }
