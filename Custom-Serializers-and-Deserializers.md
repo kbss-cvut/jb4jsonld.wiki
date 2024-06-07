@@ -25,7 +25,14 @@ public class LocalDateSerializer implements ValueSerializer<LocalDate> {
 
 Of course, such a simple serializer could have been declared as a lambda.
 
-Serializer instances are registered on the `JsonLdSerializer` for specific types. JB4JSON-LD will use the same instance, so they should have no state.
+Serializer instances are registered on the `JsonLdSerializer` for specific types. So, for example:
+
+```java
+sut = JsonLdSerializer.createContextBuildingJsonLdSerializer(new JacksonJsonWriter());
+sut.registerSerializer(LocalDate.class, new LocalDateSerializer());
+```
+
+ JB4JSON-LD will use the same instance, so they should have no state.
 
 # Custom Deserializers
 
@@ -60,4 +67,11 @@ public class EmployeeDeserializer implements ValueDeserializer<Employee> {
     }
 ```
 
-Deserializer instances are registered on the `JsonLdDeserializer` for specific types. JB4JSON-LD will use the same instance, so they should have no state.
+Deserializer instances are registered on the `JsonLdDeserializer` for specific types. So, for example:
+
+```java
+final JsonLdDeserializer deserializer = JsonLdDeserializer.createExpandedDeserializer(config);
+deserializer.registerDeserializer(Employee.class, new EmployeeDeserializer());
+```
+
+ JB4JSON-LD will use the same instance, so they should have no state.
