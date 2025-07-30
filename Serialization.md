@@ -36,7 +36,8 @@ However, the `serializeIndividualsUsingExpandedDefinition` parameter can be used
     }
   },
   "reference": "http://example.org/A"
-}```
+}
+```
 
 ## Literals
 
