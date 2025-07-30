@@ -60,3 +60,5 @@ There is one important point to note: the [JSON-LD specification](https://www.w3
 At the same time, the specification does not forbid using native JSON types like boolean and number as a value in typed values. JB4JSON-LD uses this approach and when possible, uses native JSON types for literal values in order to simplify integration with JavaScript. Were it to use the string-based approach, all literal values would be strings and the application would have to examine the datatypes to determine if it can/should transform the value to a native type. This can be seen in the example above, where the value of the `intValue` is a JSON number instead of a JSON string.
 
 For more details, see [Bug #81](https://github.com/kbss-cvut/jb4jsonld/issues/81) and my [SO question](https://stackoverflow.com/questions/79688756/json-ld-value-objects-with-native-json-types-in-value) regarding this issue.
+
+Deserialization will work with string-valued typed values as long as they can be parsed as the target type.
